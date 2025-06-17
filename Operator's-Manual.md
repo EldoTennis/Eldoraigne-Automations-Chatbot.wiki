@@ -31,17 +31,23 @@ All of the bot's configurations are managed in a central Google Sheet for easy a
 #### 2.1. How to Add or Change User Roles
 To give a user new permissions (e.g., make them a committee member), you need their unique Telegram `chat_id`.
 1.  Ask the new user to send any message to the bot.
-2.  In the n8n workflow execution logs for the "Telegram Adapter," find their `chat.id`.
+2.  In the n8n workflow execution logs for the "Telegram Adapter," find their `chat_id`.
 3.  Open the `Member_List` Google Sheet.
 4.  Add a new row with their `chat_id`, their `user_name`, and their assigned `role` (`committee`, `member`, or `unknown`). The bot will recognize their new role on their very next message.
 
 #### 2.2. How to Change Menu Options
 1.  Open the `Menu_Structure` Google Sheet.
 2.  Find the row for the menu you want to change (e.g., `main_menu_committee`).
-3.  To change a button's text, simply edit the text in the `button_x_text` column.
+3.  To change the text for a numbered option, simply edit the text in the `option_x_text` column. The bot will automatically number the options it displays based on the column order.
 4.  The changes will be live immediately.
 
-#### 2.3. How to Update the Duty Roster
+#### 2.3. How to Update Message Templates
+1.  Open the `Message_Templates` Google Sheet.
+2.  Find the rows for the template you want to change (e.g., `comms_wednesday_whatsapp`).
+3.  You can change the text of `fixed` lines or change the prompts for `ai_generated` lines directly in the sheet's `content` column.
+4.  **Important:** Do not change the `line_number` or `template_name` unless you are coordinating with a developer, as this can affect the n8n workflow.
+
+#### 2.4. How to Update the Duty Roster
 1.  Open the `ETC Duty Roster 2025` Google Sheet.
 2.  Add or edit the rows as needed.
 3.  Ensure the date format in the `Date` column is `DD-Mon-YYYY` (e.g., `18-Jun-2025`).
